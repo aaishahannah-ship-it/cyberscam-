@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberScam Detective Hub</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#07131f;
+color:white;
+overflow-x:hidden;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#081b29;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#00d4ff;
+}
+
+.logo i{
+margin-right:8px;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#00d4ff;
+}
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+}
+
+.hero-content{
+max-width:600px;
+}
+
+.hero-content h1{
+font-size:65px;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.hero-content span{
+color:#00d4ff;
+}
+
+.hero-content p{
+font-size:18px;
+line-height:1.8;
+color:#c8d4df;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.btn-primary{
+padding:15px 35px;
+background:#00d4ff;
+color:#07131f;
+font-weight:bold;
+text-decoration:none;
+border-radius:50px;
+transition:0.3s;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+}
+
+.btn-secondary{
+padding:15px 35px;
+border:2px solid #00d4ff;
+color:white;
+text-decoration:none;
+border-radius:50px;
+}
+
+.hero-image{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.circle{
+width:350px;
+height:350px;
+background:#00d4ff;
+border-radius:50%;
+filter:blur(100px);
+opacity:0.2;
+}
+
+.cyber-icon{
+position:absolute;
+font-size:220px;
+color:#00d4ff;
+}
+
+.features{
+padding:100px 8%;
+text-align:center;
+}
+
+.features h2{
+font-size:40px;
+margin-bottom:50px;
+}
+
+.feature-container{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.feature-card{
+background:#0d2233;
+padding:40px;
+border-radius:20px;
+width:320px;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+}
+
+.feature-card i{
+font-size:50px;
+color:#00d4ff;
+margin-bottom:20px;
+}
+
+.feature-card h3{
+margin-bottom:15px;
+}
+
+.stats{
+padding:50px 8%;
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.stat-box{
+background:#0d2233;
+padding:30px 50px;
+border-radius:15px;
+text-align:center;
+}
+
+.stat-box h3{
+font-size:40px;
+color:#00d4ff;
+}
+
+.cta{
+padding:100px 8%;
+text-align:center;
+}
+
+.cta h2{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.cta p{
+color:#c8d4df;
+margin-bottom:30px;
+}
+
+footer{
+background:#081b29;
+padding:30px;
+text-align:center;
+margin-top:50px;
+}
+
+footer p{
+margin:5px;
+color:#c8d4df;
+}
+
+.alert-banner{
+background:linear-gradient(
+90deg,
+#00d4ff,
+#0099ff
+);
+padding:18px;
+text-align:center;
+font-weight:bold;
+font-size:18px;
+color:#07131f;
+}
+
+.features h2{
+color:#00d4ff;
+text-transform:uppercase;
+letter-spacing:2px;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:80px;
+}
+
+.hero-content h1{
+font-size:45px;
+}
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.cyber-icon{
+font-size:140px;
+}
+
+.circle{
+width:220px;
+height:220px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+<i class="fas fa-shield-halved"></i>
+CyberScam Detective Hub
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="scamsigns.html">Scam Signs</a></li>
+<li><a href="quiz.html">Quiz</a></li>
+<li><a href="reporting.html">Reporting</a></li>
+<li><a href="passwordtips.html">Password Tips</a></li>
+</ul>
+
+</nav>
+
+<section class="alert-banner">
+<p>
+🛡️ Stay Alert • Verify Before You Click • Report Cyber Scams Immediately
+</p>
+</section>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Protect Yourself From
+<span>Cyber Scams</span>
+</h1>
+
+<p>
+Learn how to identify online scams, detect suspicious activities,
+verify information and stay protected in today's digital world.
+</p>
+
+<div class="hero-buttons">
+
+<a href="about.html" class="btn-primary">
+Learn More
+</a>
+
+<a href="quiz.html" class="btn-secondary">
+Take Quiz
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<div class="circle"></div>
+
+<i class="fas fa-user-secret cyber-icon"></i>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Why CyberScam Detective Hub?</h2>
+
+<div class="feature-container">
+
+<div class="feature-card">
+
+<i class="fas fa-shield-virus"></i>
+
+<h3>Scam Awareness</h3>
+
+<p>
+Understand common scam tactics used by cybercriminals and fraudsters.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fas fa-search"></i>
+
+<h3>Scam Detection</h3>
+
+<p>
+Learn how to verify links, messages, websites and suspicious requests.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<i class="fas fa-bullhorn"></i>
+
+<h3>Scam Reporting</h3>
+
+<p>
+Know the correct steps to report cyber scams and seek assistance.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat-box">
+<h3>24/7</h3>
+<p>Cyber Awareness</p>
+</div>
+
+<div class="stat-box">
+<h3>100%</h3>
+<p>Educational Purpose</p>
+</div>
+
+<div class="stat-box">
+<h3>5+</h3>
+<p>Learning Modules</p>
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>CyberScam Detective Toolkit Features</h2>
+
+<div class="feature-container">
+
+<div class="feature-card">
+<i class="fas fa-book-open"></i>
+<h3>Scam Awareness Guide</h3>
+<p>Learn common fraud techniques used by cybercriminals.</p>
+</div>
+
+<div class="feature-card">
+<i class="fas fa-user-secret"></i>
+<h3>Scam Detection Learning</h3>
+<p>Identify suspicious messages, fake websites and phishing attempts.</p>
+</div>
+
+<div class="feature-card">
+<i class="fas fa-clipboard-check"></i>
+<h3>Interactive Cyber Quiz</h3>
+<p>Test your cybersecurity awareness and earn your detective rank.</p>
+</div>
+
+<div class="feature-card">
+<i class="fas fa-triangle-exclamation"></i>
+<h3>Emergency Reporting Guide</h3>
+<p>Know what to do immediately if you become a scam victim.</p>
+</div>
+
+<div class="feature-card">
+<i class="fas fa-lock"></i>
+<h3>Password Security Toolkit</h3>
+<p>Learn how to build stronger passwords and protect your accounts.</p>
+</div>
+
+<div class="feature-card">
+<i class="fas fa-shield-heart"></i>
+<h3>Digital Protection</h3>
+<p>Develop safer online habits and reduce cyber risks.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<h2>Become a CyberScam Detective Today</h2>
+
+<p>
+Strengthen your cybersecurity awareness and protect yourself from online threats.
+</p>
+
+<a href="quiz.html" class="btn-primary">
+Start Learning
+</a>
+
+</section>
+
+<footer>
+
+<p>CyberScam Detective Hub © 2026</p>
+
+<p>Learn • Detect • Verify • Report • Protect</p>
+
+</footer>
+
+</body>
+</html>

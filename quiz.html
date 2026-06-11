@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Detective Challenge</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#07131f;
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#081b29;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#00d4ff;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+}
+
+.nav-links a:hover{
+color:#00d4ff;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero span{
+color:#00d4ff;
+}
+
+.hero p{
+color:#cbd6df;
+}
+
+/* QUIZ CARD */
+
+.quiz-container{
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+
+.quiz-card{
+background:#0d2233;
+padding:35px;
+border-radius:20px;
+margin-bottom:30px;
+}
+
+.quiz-card h3{
+margin-bottom:15px;
+color:#00d4ff;
+}
+
+.question{
+margin-bottom:30px;
+}
+
+.question p{
+font-weight:bold;
+margin-bottom:12px;
+}
+
+.question label{
+display:block;
+padding:10px;
+margin-bottom:8px;
+background:#132f47;
+border-radius:10px;
+cursor:pointer;
+}
+
+.question label:hover{
+background:#1b425f;
+}
+
+input[type="radio"]{
+margin-right:10px;
+}
+
+/* INPUT NAME */
+
+.name-box{
+margin-bottom:30px;
+}
+
+.name-box input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+
+/* BUTTON */
+
+button{
+padding:15px 40px;
+background:#00d4ff;
+border:none;
+border-radius:50px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* RESULT */
+
+#result{
+margin-top:30px;
+font-size:24px;
+font-weight:bold;
+text-align:center;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+display:none;
+background:white;
+color:black;
+padding:50px;
+margin-top:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 30px #00d4ff;
+}
+
+.certificate h1{
+color:#00a8d6;
+margin-bottom:20px;
+}
+
+.certificate h2{
+margin:20px 0;
+}
+
+.certificate p{
+font-size:18px;
+line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+padding:30px;
+background:#050d15;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+<i class="fas fa-shield-halved"></i>
+CyberScam Detective Hub
+</div>
+
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="scamsigns.html">Scam Signs</a></li>
+<li><a href="quiz.html">Quiz</a></li>
+<li><a href="reporting.html">Reporting</a></li>
+<li><a href="passwordtips.html">Password Tips</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<h1>Cyber Detective <span>Challenge</span></h1>
+
+<p>Test your cybersecurity awareness skills.</p>
+
+</section>
+
+<div class="quiz-container">
+
+<div class="quiz-card">
+
+<div class="name-box">
+<input type="text" id="username"
+placeholder="Enter your name for certificate">
+</div>
+
+<div class="question">
+<p>1. A bank asks for your OTP through WhatsApp.</p>
+
+<label><input type="radio" name="q1" value="1"> Scam</label>
+<label><input type="radio" name="q1" value="0"> Safe</label>
+</div>
+
+<div class="question">
+<p>2. Which website looks safer?</p>
+
+<label><input type="radio" name="q2" value="0"> maybank-secure-login.xyz</label>
+<label><input type="radio" name="q2" value="1"> maybank2u.com.my</label>
+</div>
+
+<div class="question">
+<p>3. You won RM10,000 but never joined any contest.</p>
+
+<label><input type="radio" name="q3" value="1"> Scam</label>
+<label><input type="radio" name="q3" value="0"> Safe</label>
+</div>
+
+<div class="question">
+<p>4. What should you do before clicking a link?</p>
+
+<label><input type="radio" name="q4" value="1"> Verify URL</label>
+<label><input type="radio" name="q4" value="0"> Click immediately</label>
+</div>
+
+<div class="question">
+<p>5. Your account was hacked.</p>
+
+<label><input type="radio" name="q5" value="1"> Change password immediately</label>
+<label><input type="radio" name="q5" value="0"> Ignore it</label>
+</div>
+
+<button onclick="checkQuiz()">
+Submit Quiz
+</button>
+
+<div id="result"></div>
+
+<div class="certificate" id="certificate">
+
+<h1>CERTIFICATE OF ACHIEVEMENT</h1>
+
+<p>This certificate is proudly presented to</p>
+
+<h2 id="certName"></h2>
+
+<p>
+For successfully completing the
+CyberScam Detective Challenge and
+demonstrating excellent cybersecurity awareness.
+</p>
+
+<h3 id="rank"></h3>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>CyberScam Detective Hub © 2026</p>
+
+<p>Learn • Detect • Verify • Report • Protect</p>
+
+</footer>
+
+<script>
+
+function checkQuiz(){
+
+let score = 0;
+
+for(let i=1;i<=5;i++){
+
+let answer =
+document.querySelector(
+`input[name="q${i}"]:checked`
+);
+
+if(answer){
+score += parseInt(answer.value);
+}
+}
+
+let username =
+document.getElementById("username").value;
+
+if(username==""){
+alert("Please enter your name.");
+return;
+}
+
+let rank = "";
+
+if(score==5){
+
+rank="🏆 Elite Cyber Detective";
+
+document.getElementById("certificate").style.display="block";
+
+}
+
+else if(score>=3){
+
+rank="🛡 Advanced Cyber Detective";
+
+}
+
+else{
+
+rank="⚠ Beginner Detective";
+
+}
+
+document.getElementById("result").innerHTML=
+"Your Score: "+score+"/5 <br>"+rank;
+
+document.getElementById("certName").innerHTML=
+username;
+
+document.getElementById("rank").innerHTML=
+rank;
+
+}
+
+</script>
+
+</body>
+</html>
